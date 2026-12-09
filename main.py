@@ -16,11 +16,16 @@ WORKFLOW: 1 lock character sheet + 3 ref frames; 2 storyboard 4 scenes; 3 genera
 TOOLS: Runway Gen-4 image-to-video (seed 42, cfg 7), Topaz upscale 4K, DaVinci grade, -16 LUFS. QC: same cat every frame."""
 
 def main() -> None:
+    # Gate readback: the sealed scorer only accepts 1-1000 UTF-8 chars.
+    assert 1 <= len(ENTRY) <= 1000, f"entry is {len(ENTRY)} chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    # Write readback: confirm what landed on disk is exactly the entry.
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == ENTRY, "readback mismatch"
     print(f"wrote {path} ({len(ENTRY.encode('utf-8'))} bytes)")
 
 if __name__ == "__main__":

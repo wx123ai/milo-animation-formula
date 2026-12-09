@@ -36,3 +36,11 @@ palette, 24fps, 16:9), the prompt TEMPLATE, all 4 scenes (rainy street
 5-step WORKFLOW (character sheet, storyboard, seed 42, drift rejection,
 grade/sound levels), and the TOOLS line (Runway Gen-4 seed 42 cfg 7,
 Topaz 4K, DaVinci, -16 LUFS) plus the QC gate.
+
+## Test 5 — revision: gate readback + write readback (2026-12-09)
+
+Added two real checks to `main.py` after the first kit check failed on
+`thinking_revised`: (1) assert the entry is 1–1000 chars before writing;
+(2) read the written file back and assert it equals the entry.
+Re-ran twice: both runs wrote 999 bytes, byte-identical, entry unchanged
+(997 chars, same SHA-256 as Test 2).
